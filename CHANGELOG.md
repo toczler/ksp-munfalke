@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1 (unreleased)
+## v0.1 (2026-12-06)
 
 - First public version: launch → Mun orbit → landing → ascent → return → Kerbin landing.
 - Warp/ignition fix (21.10.2026): confirmed 1× before ignition, stale manoeuvres refused.
