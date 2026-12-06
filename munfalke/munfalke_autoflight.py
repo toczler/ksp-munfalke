@@ -74,6 +74,8 @@ def check_burn_time(now, planned_start):
         raise FlightError(f"Maneuver missed by {now - planned_start:.1f} game seconds; "
                           "no thrust on a stale maneuver plan. Check the orbit.")
 
+MIN_DIVERT_ACCELERATION = 0.6   # m/s^2 sideways while diverting (~ .35 x Mun gravity)
+
 
 class FlightError(RuntimeError):
     pass
@@ -234,6 +236,20 @@ def stable_ground(landed, horizontal_speed, vertical_speed, tilt, angular_speed)
             and tilt < 10 and angular_speed < .03)
 
 
+def divert_time_limit(gravity, base=180.0, mun_gravity=1.63):
+    """Real seconds allowed to reach the chosen landing site; longer in weak
+    gravity, at most 10 minutes. When it runs out the lander comes straight
+    down (land()). 06.12.2026, found on Minmus: the abort switched the engine
+    off ~800 m above the ground."""
+    return min(600.0, base * max(1.0, mun_gravity / max(gravity, .05)))
+
+
+def descent_rescue_possible(situation, available_thrust, same_vessel):
+    """After an error in the descent: hand over to the straight-down controller
+    instead of switching the engine off, unless nothing can be steered."""
+    return same_vessel and available_thrust > 0 and situation in ("flying", "sub_orbital")
+
+
 def guided_descent_command(altitude, velocity, gravity, maximum_acceleration,
                            north_distance, east_distance, divert):
     if maximum_acceleration <= gravity:
@@ -247,13 +263,20 @@ def guided_descent_command(altitude, velocity, gravity, maximum_acceleration,
         if altitude < 80:
             vertical_target = -min(6, max(.45, (altitude - 5) * .08))
     vertical = max(.3, gravity + (vertical_target - up) / 2)
-    speed_limit = min(20, distance / 10)
+    limit = vertical * (.35 if altitude > 80 else .12)
+    if altitude > 80:
+        # 06.12.2026 (found on Minmus, ported here): while hovering vertical ~ g,
+        # so the sideways push was .35 g; the speed target distance/10 needed
+        # more braking than that and the divert overshot. Offline simulation:
+        # a 2.4 km site took 200 s on the Mun, over the 180 s limit.
+        limit = max(limit, MIN_DIVERT_ACCELERATION)
+    # Never faster than the sideways push can stop again before the site.
+    speed_limit = min(20, distance / 10, math.sqrt(limit * distance))
     if not divert:
         speed_limit = min(speed_limit, 2 if altitude > 50 else .3)
     target_north = speed_limit * north_distance / distance if distance else 0
     target_east = speed_limit * east_distance / distance if distance else 0
     lateral = [(target_north - north) / 3, (target_east - east) / 3]
-    limit = vertical * (.35 if altitude > 80 else .12)
     size = math.hypot(*lateral)
     if size > limit:
         lateral = [value * limit / size for value in lateral]
@@ -959,6 +982,26 @@ class Mission:
             raise FlightError("Landing stage or landing legs missing.")
         if not resume_descent and self.reserve() < 1500:
             raise FlightError("Landing stage has less than 1500 m/s reserve.")
+        f = v.flight(b.reference_frame)
+        try:
+            self._descend()
+        except FlightError as exc:
+            if not descent_rescue_possible(v.situation.name, v.available_thrust,
+                                           self.sc.active_vessel == v):
+                raise
+            self.emit("descent_rescue", reason=str(exc), **self.snapshot())
+            self.emergency_descent()
+        v.control.throttle = 0
+        # KSP's LANDED flag can remain true while a craft slides downhill.
+        # Release the flight controller and require genuine stable contact.
+        self.confirm_ground()
+        self.save("MunLanding")
+        self.emit("landed", latitude=f.latitude, longitude=f.longitude,
+                  remaining_delta_v=self.reserve(), **self.snapshot())
+
+    def _descend(self):
+        """Braking burn and guided descent to the chosen site."""
+        v, b = self.v, self.v.orbit.body
         for leg in v.parts.legs:
             leg.deployed = True
         f = v.flight(b.reference_frame)
@@ -1001,7 +1044,7 @@ class Mission:
             if site is None and altitude < 3000:
                 site = self.select_landing_site(f.latitude, f.longitude, b)
                 divert = True
-                divert_deadline = time.monotonic() + 180
+                divert_deadline = time.monotonic() + divert_time_limit(gravity)
             if site is not None:
                 north, east = surface_distance(f.latitude, f.longitude, *site,
                                               b.equatorial_radius + f.elevation)
@@ -1009,7 +1052,11 @@ class Mission:
                     divert = False
                     self.emit("landing_site_acquired", distance=math.hypot(north, east))
                 if divert and time.monotonic() > divert_deadline:
-                    raise FlightError("Landing site not reached in time; check the flight.")
+                    # Never leave a descent: land straight down from here.
+                    divert = False
+                    site = (f.latitude, f.longitude)
+                    north, east = 0.0, 0.0
+                    self.emit("divert_given_up", altitude=altitude)
                 direction, throttle = guided_descent_command(
                     altitude, velocity, gravity, v.available_thrust / v.mass, north, east, divert)
             else:
@@ -1021,13 +1068,31 @@ class Mission:
             v.control.throttle = throttle
             self.report()
             time.sleep(.1)
-        v.control.throttle = 0
-        # KSP's LANDED flag can remain true while a craft slides downhill.
-        # Release the flight controller and require genuine stable contact.
-        self.confirm_ground()
-        self.save("MunLanding")
-        self.emit("landed", latitude=f.latitude, longitude=f.longitude,
-                  remaining_delta_v=self.reserve(), **self.snapshot())
+
+    def emergency_descent(self):
+        """Straight down with the touchdown controller, no time limits, no site,
+        no power rule: only a changed vessel or missing thrust stops it.
+        06.12.2026 (found on Minmus): every FlightError in the descent switched
+        the engine off; a descent is never left uncontrolled."""
+        v, b = self.v, self.v.orbit.body
+        f = v.flight(b.reference_frame)
+        a = v.auto_pilot
+        v.control.sas = False
+        a.reference_frame = v.surface_reference_frame
+        a.target_direction = (1, 0, 0)
+        a.engaged = True
+        while v.situation != self.sc.VesselSituation.landed:
+            if self.sc.active_vessel != v:
+                raise FlightError("Active vessel changed; autopilot stopped.")
+            velocity = self.sc.transform_direction(v.velocity(b.reference_frame),
+                                                    b.reference_frame, v.surface_reference_frame)
+            gravity = b.gravitational_parameter / (b.equatorial_radius + f.mean_altitude) ** 2
+            direction, throttle = descent_command(f.surface_altitude, velocity, gravity,
+                                                  v.available_thrust / v.mass)
+            a.target_direction = direction
+            v.control.throttle = throttle
+            self.report()
+            time.sleep(.1)
 
     def surface_stay(self, seconds):
         """Rest on the Mun before lifting off (26./27.09.2026: stay a bit longer

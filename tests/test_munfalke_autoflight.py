@@ -215,5 +215,72 @@ class InterfaceTests(unittest.TestCase):
             conn.close.assert_called_once()
 
 
+class DivertTimeTests(unittest.TestCase):
+    def test_mun_keeps_three_minutes(self):
+        self.assertEqual(flight.divert_time_limit(1.63), 180)
+
+    def test_minmus_gets_more_time(self):
+        # 06.12.2026: Minmus g = 0.49 m/s^2, the divert timed out twice at 180 s.
+        self.assertAlmostEqual(flight.divert_time_limit(0.49), 599, delta=2)
+
+    def test_capped_at_ten_minutes(self):
+        self.assertEqual(flight.divert_time_limit(0.01), 600)
+
+
+class DescentRescueTests(unittest.TestCase):
+    def test_falling_with_engine_is_rescued(self):
+        # 06.12.2026: ~800 m above Minmus, engine switched off by an abort.
+        self.assertTrue(flight.descent_rescue_possible("sub_orbital", 60_000, True))
+        self.assertTrue(flight.descent_rescue_possible("flying", 60_000, True))
+
+    def test_nothing_to_rescue(self):
+        self.assertFalse(flight.descent_rescue_possible("landed", 60_000, True))
+        self.assertFalse(flight.descent_rescue_possible("sub_orbital", 0, True))
+        self.assertFalse(flight.descent_rescue_possible("sub_orbital", 60_000, False))
+
+
+def simulate_divert(gravity, max_acceleration, distance, limit_seconds=900, lag=1.0):
+    """Point-mass hover-divert at 800 m with a 1 s attitude lag. Seconds until
+    the site is acquired (within 8 m, < 0.3 m/s sideways), or None."""
+    alt, north, east = 800.0, 0.0, 0.0
+    up = vn = ve = 0.0
+    acc = (gravity, 0.0, 0.0)
+    t, dt = 0.0, .1
+    while t < limit_seconds:
+        dn, de = distance - north, -east
+        if math.hypot(dn, de) < 8 and math.hypot(vn, ve) < .3 and abs(up) < 2:
+            return t
+        d, throttle = flight.guided_descent_command(alt, (up, vn, ve), gravity, max_acceleration, dn, de, True)
+        size = math.sqrt(sum(x * x for x in d)) or 1
+        want = tuple(x / size * throttle * max_acceleration for x in d)
+        acc = tuple(a + (w - a) * min(1, dt / lag) for a, w in zip(acc, want))
+        up += (acc[0] - gravity) * dt
+        vn += acc[1] * dt
+        ve += acc[2] * dt
+        alt += up * dt
+        north += vn * dt
+        east += ve * dt
+        t += dt
+    return None
+
+
+class DivertSpeedTests(unittest.TestCase):
+    def test_minmus_divert_reaches_far_sites_in_time(self):
+        # 06.12.2026: 300 m took > 180 s, 1.2 km about 13 min (both flights hovered ~10 min).
+        for distance in (300, 1200, 2400):
+            seconds = simulate_divert(.49, 21.0, distance)
+            self.assertIsNotNone(seconds, distance)
+            self.assertLess(seconds, flight.divert_time_limit(1.63), distance)
+
+    def test_mun_divert_still_works(self):
+        for distance in (300, 2400):
+            self.assertLess(simulate_divert(1.63, 21.0, distance), 180, distance)
+
+    def test_holds_altitude_while_diverting(self):
+        d, _ = flight.guided_descent_command(800, (0, 0, 0), .49, 21.0, 1200, 0, True)
+        self.assertGreater(d[0], 0)            # still pushing up against gravity
+        self.assertLessEqual(math.hypot(d[1], d[2]), max(.35 * d[0], flight.MIN_DIVERT_ACCELERATION) + 1e-9)
+
+
 if __name__ == "__main__":
     unittest.main()
