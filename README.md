@@ -102,6 +102,10 @@ milestone. On Linux run `munfalke/screenshot_on_events.sh <log> <window id> <out
 Kerbal Space Program is a trademark of Take-Two Interactive; this is an unofficial
 fan project. Made by **Toczler** with AI assistance (Claude).
 
+## Next mission
+
+[Dunabussard](https://github.com/toczler/ksp-dunabussard) – an unmanned probe to Duna, the first planet.
+
 ## License
 
 [MIT](LICENSE)
