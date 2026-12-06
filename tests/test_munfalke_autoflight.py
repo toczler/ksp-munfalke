@@ -282,5 +282,106 @@ class DivertSpeedTests(unittest.TestCase):
         self.assertLessEqual(math.hypot(d[1], d[2]), max(.35 * d[0], flight.MIN_DIVERT_ACCELERATION) + 1e-9)
 
 
+class HyperbolicReturnPhaseTests(unittest.TestCase):
+    def test_flight_3_hyperbolic_return_is_reentry(self):
+        state = flight.State("Kerbin", "escaping", 2, 37774, 1.022)
+        self.assertEqual(flight.mission_phase(state), "reentry")
+
+    def test_hyperbolic_pass_too_high_needs_correction(self):
+        self.assertEqual(flight.mission_phase(flight.State("Kerbin", "escaping", 2, 60000, 1.02)),
+                         "reentry_prep")
+
+    def test_hyperbola_far_above_the_air_is_not_resumed(self):
+        with self.assertRaises(flight.FlightError):
+            flight.mission_phase(flight.State("Kerbin", "escaping", 2, 900000, 1.3))
+
+
+class ReturnScoreTests(unittest.TestCase):
+    def test_normal_costs_like_prograde(self):
+        self.assertEqual(flight.return_score(35000, 300, 0), 600)
+        self.assertAlmostEqual(flight.return_score(35000, 300, 150), 2 * math.hypot(300, 150))
+
+    def test_pass_far_from_35_km_is_worse_than_extra_delta_v(self):
+        """06.12.2026 flight 3: prograde only gave 8,400 km; 150 m/s normal is cheaper."""
+        self.assertLess(flight.return_score(40_000, 370, -150), flight.return_score(8_432_405, 370, 0))
+
+
+class CircularizationTests(unittest.TestCase):
+    """06.12.2026 flight 3: vertical hop, node a few seconds before apoapsis."""
+
+    MU = 1.7658e9
+
+    def resulting_orbit(self, position, velocity):
+        p, n, r = flight.circularization_components(position, velocity, self.MU)
+        speed = math.sqrt(sum(c * c for c in velocity))
+        pro = [c / speed for c in velocity]
+        cr = [position[1] * velocity[2] - position[2] * velocity[1],
+              position[2] * velocity[0] - position[0] * velocity[2],
+              position[0] * velocity[1] - position[1] * velocity[0]]
+        size = math.sqrt(sum(c * c for c in cr))
+        nor = [c / size for c in cr]
+        rad = [pro[1] * nor[2] - pro[2] * nor[1], pro[2] * nor[0] - pro[0] * nor[2],
+               pro[0] * nor[1] - pro[1] * nor[0]]
+        return [v + p * a + n * b + r * c for v, a, b, c in zip(velocity, pro, nor, rad)]
+
+    def test_vertical_hop_becomes_circular(self):
+        position = (80_820.0, 0.0, 0.0)             # 20.8 km above Minmus
+        for vertical in (2.0, 0.0, -2.0):           # node a little early / on time / late
+            velocity = (vertical, 3.3, 0.0)         # flight 3: ~3 m/s sideways
+            new = self.resulting_orbit(position, velocity)
+            self.assertAlmostEqual(new[0], 0.0, places=6)                 # no vertical speed
+            self.assertAlmostEqual(math.hypot(new[1], new[2]),
+                                   math.sqrt(self.MU / 80_820), places=6)  # circular
+
+    def test_old_prograde_burn_was_tilted(self):
+        """Prograde with 2 m/s up and 3.3 m/s sideways points 31 deg up."""
+        self.assertGreater(math.degrees(math.atan2(2.0, 3.3)), 30)
+
+
+class BrakingStartTests(unittest.TestCase):
+    """06.12.2026, found with the fake KSP (tests/test_flight_sim.py)."""
+
+    def test_minmus_low_periapsis_over_highlands_is_enough(self):
+        # 9 km periapsis over 3 km terrain: 6 km above ground, 150 m/s, 21 m/s^2.
+        self.assertTrue(flight.braking_start_safe(6000, 150, 21, .45))
+
+    def test_mun_needs_more_room(self):
+        self.assertFalse(flight.braking_start_safe(3000, 550, 21, 1.4))
+        self.assertTrue(flight.braking_start_safe(8000, 550, 21, 1.4))
+
+    def test_engine_weaker_than_gravity(self):
+        self.assertFalse(flight.braking_start_safe(50000, 100, 1.0, 1.4))
+
+    def test_descent_rate_unchanged_for_strong_engines(self):
+        self.assertEqual(flight.descent_rate(21, 1.63, 4.4), 4.4)
+        self.assertAlmostEqual(flight.descent_rate(2.86, 1.63, 4.4), 1.476)
+
+    def test_weak_engine_can_stop_from_profile_speed(self):
+        a, g, h = 2.86, 1.63, 5000
+        rate = flight.descent_rate(a, g, 4.4)
+        speed = math.sqrt(rate * h)
+        self.assertLess(speed ** 2 / (2 * (a - g)), h)
+
+
+class RescueCommandTests(unittest.TestCase):
+    """06.12.2026, found with the fake KSP (tests/test_flight_sim.py)."""
+
+    def test_brakes_sideways_with_full_thrust_first(self):
+        # 2 km up, 100 m/s down, 480 m/s sideways (Mun, mid braking burn)
+        direction, throttle = flight.rescue_command(2000, (-100, 0, 480), 1.63, 21)
+        self.assertEqual(throttle, 1.0)
+        self.assertLess(direction[2], -15)        # mostly against the motion
+        self.assertGreater(direction[0], 0)       # still holding the fall
+
+    def test_fall_has_priority_when_low(self):
+        direction, _ = flight.rescue_command(300, (-60, 0, 100), 1.63, 21)
+        self.assertGreater(direction[0], abs(direction[2]))
+
+    def test_slow_sideways_uses_the_normal_controller(self):
+        velocity = (-20, 1, 2)
+        self.assertEqual(flight.rescue_command(2000, velocity, 1.63, 21),
+                         flight.descent_command(2000, velocity, 1.63, 21))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -110,8 +110,10 @@ def mission_phase(state: State) -> str:
             return "coast"
         if state.periapsis > 70000 and state.eccentricity < 1 and state.stage in (3, 4):
             return "transfer"
-        if (state.situation not in ("landed", "splashed")
-                and state.stage in (1, 2) and state.eccentricity < 1):
+        # 06.12.2026 (found on Minmus): a return can be slightly hyperbolic at
+        # Kerbin (e = 1.02, periapsis 37.8 km); a pass through the air is a return too.
+        if (state.situation not in ("landed", "splashed") and state.stage in (1, 2)
+                and (state.eccentricity < 1 or state.periapsis < 70000)):
             return "reentry" if 20000 < state.periapsis < 45000 else "reentry_prep"
     if state.body == "Mun":
         if state.situation == "landed":
@@ -163,6 +165,36 @@ def capture_delta_v(mu: float, periapsis_radius: float, sma: float,
     return target - incoming
 
 
+def circularization_components(position, velocity, mu):
+    """Node components (prograde, normal, radial-out) of the burn that turns the
+    velocity into a horizontal circular one at this point.
+    06.12.2026 (flight 3): the ascent is a vertical hop on Minmus (apoapsis
+    20 km reached ~500 m up, ~3 m/s sideways). There "prograde" depends on
+    seconds of timing; the node sat a few seconds early, prograde pointed ~20°
+    up and the 145 m/s burn gave 39 x 1.7 km (below the terrain). The vector
+    burn cancels the vertical part and does not care where prograde points."""
+    r = math.sqrt(sum(c * c for c in position))
+    up = [c / r for c in position]
+    radial_speed = sum(a * b for a, b in zip(velocity, up))
+    horizontal = [a - radial_speed * b for a, b in zip(velocity, up)]
+    size = math.sqrt(sum(c * c for c in horizontal))
+    if size < 1e-6:
+        raise FlightError("No horizontal direction for the circularization.")
+    circular = math.sqrt(mu / r)
+    dv = [circular * h / size - c for h, c in zip(horizontal, velocity)]
+    speed = math.sqrt(sum(c * c for c in velocity))
+    pro = [c / speed for c in velocity]
+    n = [position[1] * velocity[2] - position[2] * velocity[1],
+         position[2] * velocity[0] - position[0] * velocity[2],
+         position[0] * velocity[1] - position[1] * velocity[0]]
+    n_size = math.sqrt(sum(c * c for c in n))
+    nor = [c / n_size for c in n]
+    rad = [pro[1] * nor[2] - pro[2] * nor[1], pro[2] * nor[0] - pro[0] * nor[2],
+           pro[0] * nor[1] - pro[1] * nor[0]]          # radial out = prograde x normal
+    component = lambda axis: sum(a * b for a, b in zip(dv, axis))
+    return component(pro), component(nor), component(rad)
+
+
 def circularize_delta_v(mu: float, radius: float, sma: float) -> float:
     """Prograde dv to circularize at the given point of an orbit with this sma."""
     if radius <= 0 or sma <= 0:
@@ -172,17 +204,52 @@ def circularize_delta_v(mu: float, radius: float, sma: float) -> float:
     return target - current
 
 
+def return_score(periapsis, prograde, normal):
+    """Kerbin pass near 35 km, as cheap as possible."""
+    return abs(periapsis - 35000) + 2 * math.hypot(prograde, normal)
+
+
+def compass_search(evaluate, start, steps, max_evals=500):
+    """Derivative-free minimisation (copied from Dunabussard): try +-step on every axis, shrink when stuck.
+
+    `steps` is a list of step sizes, each a number (all axes) or a tuple per axis.
+    Returns (best point, best score, evaluations)."""
+    best_x = tuple(float(x) for x in start)
+    best = evaluate(best_x)
+    evals = 1
+    for step in steps:
+        sizes = step if isinstance(step, (tuple, list)) else (step,) * len(best_x)
+        improved = True
+        while improved and evals < max_evals:
+            improved = False
+            for axis, size in enumerate(sizes):
+                for sign in (1, -1):
+                    if evals >= max_evals:
+                        break
+                    x = list(best_x)
+                    x[axis] += sign * size
+                    x = tuple(x)
+                    score = evaluate(x)
+                    evals += 1
+                    if score < best:
+                        best, best_x, improved = score, x, True
+                        break
+    return best_x, best, evals
+
+
 def descent_command(altitude: float, velocity: tuple[float, float, float],
                     gravity: float, maximum_acceleration: float):
     """Velocity is BODY-relative, rotated into surface axes (up, north, east)."""
     if maximum_acceleration <= gravity:
         raise FlightError("Landing thrust is too weak to brake.")
     up, north, east = velocity
-    target = -min(250.0, math.sqrt(4.4 * max(0.0, altitude - 15)) + 1)
+    high = descent_rate(maximum_acceleration, gravity, 4.4)
+    low = descent_rate(maximum_acceleration, gravity, 1.6)
+    target = -min(250.0, math.sqrt(high * max(0.0, altitude - 15)) + 1)
     # Brake early enough to allow for the two-second controller response lag.
     # The old 30-metre transition contacted at over 5 m/s in the offline model.
     if altitude < 500:
-        target = -min(35.0, math.sqrt(1.6 * max(0.0, altitude - 40)) + 1)
+        target = -min(35.0, math.sqrt(low * max(0.0, altitude - 40)) + 1)
     if altitude < 80:
         target = -min(6.0, max(.7, (altitude - 5) * .08))
     vertical = max(0.0, gravity + (target - up) / 2)
@@ -197,6 +264,44 @@ def descent_command(altitude: float, velocity: tuple[float, float, float],
     acceleration = math.sqrt(sum(x * x for x in direction))
     return ((direction if acceleration > .05 else (1, 0, 0)),
             min(1.0, acceleration / maximum_acceleration))
+
+
+def braking_start_safe(surface_altitude, horizontal_speed, acceleration, gravity,
+                       align_seconds=35.0, margin=1500.0):
+    """Enough height to align, kill the horizontal speed and stop the fall.
+    06.12.2026 (fake-KSP test): the fixed 8 km rule refused landings from a
+    legal 9 km periapsis over Minmus highlands although ~2 km are enough."""
+    if acceleration <= gravity:
+        return False
+    fall = align_seconds + horizontal_speed / acceleration
+    drop = gravity * fall ** 2 / 2
+    stop = (gravity * fall) ** 2 / (2 * (acceleration - gravity))
+    return surface_altitude > drop + stop + margin
+
+
+def descent_rate(maximum_acceleration, gravity, nominal):
+    """Speed-profile gain v^2 = rate * height: never more than ~60 % of what
+    the engine can stop. 06.12.2026 (fake KSP): a TWR 1.8 lander on the Mun
+    followed the fixed 4.4 profile and hit the ground at 79 m/s."""
+    return min(nominal, 1.2 * (maximum_acceleration - gravity))
+
+
+def rescue_command(altitude, velocity, gravity, maximum_acceleration):
+    """Straight-down controller for the rescue, but first brake the sideways
+    speed with all thrust the fall does not need. 06.12.2026 (fake KSP, Mun):
+    alignment lost 2 s into the braking burn; descent_command pushes sideways
+    with at most half its vertical demand and the lander hit the ground at
+    ~500 m/s horizontal."""
+    up, north, east = velocity
+    horizontal = math.hypot(north, east)
+    if horizontal < 20:
+        return descent_command(altitude, velocity, gravity, maximum_acceleration)
+    # Pure vertical demand: its throttle times the engine is the needed acceleration.
+    _, vertical_throttle = descent_command(altitude, (up, 0.0, 0.0), gravity, maximum_acceleration)
+    vertical = min(vertical_throttle * maximum_acceleration, maximum_acceleration)
+    side = math.sqrt(max(0.0, maximum_acceleration ** 2 - vertical ** 2))
+    direction = (vertical, -side * north / horizontal, -side * east / horizontal)
+    return direction, 1.0
 
 
 def surface_offset(latitude, longitude, north, east, radius):
@@ -259,7 +364,8 @@ def guided_descent_command(altitude, velocity, gravity, maximum_acceleration,
     if divert:
         vertical_target = max(-20, min(8, (800 - altitude) / 6))
     else:
-        vertical_target = -min(35, math.sqrt(1.6 * max(0, altitude - 40)) + 1)
+        low = descent_rate(maximum_acceleration, gravity, 1.6)
+        vertical_target = -min(35, math.sqrt(low * max(0, altitude - 40)) + 1)
         if altitude < 80:
             vertical_target = -min(6, max(.45, (altitude - 5) * .08))
     vertical = max(.3, gravity + (vertical_target - up) / 2)
@@ -481,6 +587,12 @@ class Mission:
             raise FlightError("Electric charge below 3 units.")
 
     def save(self, label):
+        # 06.12.2026: "TargetAscent" was saved right after throttle = 0 with the
+        # engine still burning; loading it started a burn. Wait for zero thrust.
+        if self.v.control.throttle == 0:
+            deadline = time.monotonic() + 3
+            while getattr(self.v, "thrust", 0.0) > 1 and time.monotonic() < deadline:
+                time.sleep(.1)
         self.checkpoint_number += 1
         name = f"Munfalke-auto-{self.session}-{self.checkpoint_number:02d}-{label}"
         self.sc.save(name)
@@ -947,13 +1059,15 @@ class Mission:
 
     def select_landing_site(self, latitude, longitude, body):
         radius = body.equatorial_radius
+        fallback = []
         for ring in (0, 300, 600, 900, 1200, 1800, 2400):
             candidates = []
             for index in range(1 if ring == 0 else 12):
                 angle = index * math.tau / 12
-                lat, lon = surface_offset(latitude, longitude,
-                                          ring * math.cos(angle), ring * math.sin(angle), radius)
+                north, east = ring * math.cos(angle), ring * math.sin(angle)
+                lat, lon = surface_offset(latitude, longitude, north, east, radius)
                 height, slope, roughness = terrain_patch(body.surface_height, lat, lon, radius)
+                fallback.append((slope + roughness * 5, north, east))
                 if slope < 6 and roughness < .35:
                     candidates.append((slope + roughness * 5, lat, lon, height, slope, roughness))
             if candidates:
@@ -961,7 +1075,25 @@ class Mission:
                 self.emit("landing_site", latitude=lat, longitude=lon,
                           elevation=height, slope=slope, roughness=roughness, distance=ring)
                 return lat, lon
-        raise FlightError("No flat enough landing site found within 2.4 km.")
+        # 06.12.2026 (fake KSP, steep hills): raising here made the rescue land
+        # straight down on a 51 deg slope. Walk downhill in slope from the least
+        # steep spot seen (few evaluations: each one is 9 terrain queries).
+        def score(x):
+            if math.hypot(*x) > 2400:
+                return math.inf
+            lat, lon = surface_offset(latitude, longitude, *x, radius)
+            _, slope, roughness = terrain_patch(body.surface_height, lat, lon, radius)
+            return slope + roughness * 5
+        _, north, east = min(fallback)
+        (north, east), _, _ = compass_search(score, (north, east), (100, 40, 15, 5), max_evals=100)
+        lat, lon = surface_offset(latitude, longitude, north, east, radius)
+        height, slope, roughness = terrain_patch(body.surface_height, lat, lon, radius)
+        ring = math.hypot(north, east)
+        if slope > 25:
+            raise FlightError("No landing site under 25 deg slope within 2.4 km.")
+        self.emit("landing_site", latitude=lat, longitude=lon, elevation=height, slope=slope,
+                  roughness=roughness, distance=ring, compromise=True)
+        return lat, lon
 
     def land(self, resume_descent=False):
         v, b = self.v, self.v.orbit.body
@@ -988,6 +1120,7 @@ class Mission:
         except FlightError as exc:
             if not descent_rescue_possible(v.situation.name, v.available_thrust,
                                            self.sc.active_vessel == v):
+                v.control.throttle = 0  # still in orbit: stop here, not only in shutdown()
                 raise
             self.emit("descent_rescue", reason=str(exc), **self.snapshot())
             self.emergency_descent()
@@ -1006,7 +1139,9 @@ class Mission:
             leg.deployed = True
         f = v.flight(b.reference_frame)
         if f.horizontal_speed > 50:
-            if f.surface_altitude < 8000:
+            if not braking_start_safe(f.surface_altitude, f.horizontal_speed,
+                                      v.available_thrust / v.mass,
+                                      b.gravitational_parameter / (b.equatorial_radius + f.mean_altitude) ** 2):
                 raise FlightError("Too low to start the horizontal braking burn.")
             self.align(v.surface_velocity_reference_frame, (0, -1, 0))
             deadline = time.monotonic() + 200
@@ -1087,8 +1222,8 @@ class Mission:
             velocity = self.sc.transform_direction(v.velocity(b.reference_frame),
                                                     b.reference_frame, v.surface_reference_frame)
             gravity = b.gravitational_parameter / (b.equatorial_radius + f.mean_altitude) ** 2
-            direction, throttle = descent_command(f.surface_altitude, velocity, gravity,
-                                                  v.available_thrust / v.mass)
+            direction, throttle = rescue_command(f.surface_altitude, velocity, gravity,
+                                                 v.available_thrust / v.mass)
             a.target_direction = direction
             v.control.throttle = throttle
             self.report()
@@ -1162,17 +1297,36 @@ class Mission:
             time.sleep(.15)
         v.control.throttle = 0
         self.save("MunAscent")
-        o = v.orbit
-        node = v.control.add_node(self.sc.ut + o.time_to_apoapsis,
-                                  prograde=circularize_delta_v(
-                                      o.body.gravitational_parameter,
-                                      o.body.equatorial_radius + o.apoapsis_altitude,
-                                      o.semi_major_axis))
-        if not self.burn(node):
-            raise FlightError("Circularization after the ascent aborted.")
-        if v.orbit.eccentricity >= 1 or v.orbit.periapsis_altitude < 10000:
+        for attempt in range(3):
+            self.circularize_at_apoapsis()
+            o = v.orbit
+            if o.eccentricity < 1 and o.periapsis_altitude >= 10000:
+                break
+            # 06.12.2026 (found on Minmus): stopping here can leave the crew on an
+            # impact course. Circularize again at the next apoapsis.
+            self.emit("ascent_orbit_fix", attempt=attempt + 1, periapsis=o.periapsis_altitude,
+                      apoapsis=o.apoapsis_altitude)
+        else:
             raise FlightError("No safe Mun orbit reached after the ascent.")
         self.save("MunOrbitReturn")
+
+    def circularize_at_apoapsis(self):
+        v = self.v
+        o = v.orbit
+        if o.eccentricity >= 1 or o.time_to_apoapsis < 130:
+            raise FlightError("No apoapsis ahead for the circularization.")
+        when = self.sc.ut + o.time_to_apoapsis
+        frame = o.body.non_rotating_reference_frame
+        position = o.position_at(when, frame)
+        after, before = o.position_at(when + .5, frame), o.position_at(when - .5, frame)
+        velocity = tuple(a - b for a, b in zip(after, before))
+        prograde, normal, radial = circularization_components(position, velocity,
+                                                               o.body.gravitational_parameter)
+        node = v.control.add_node(when, prograde=prograde, normal=normal, radial=radial)
+        self.emit("circularization_plan", prograde=prograde, normal=normal, radial=radial,
+                  delta_v=node.delta_v)
+        if not self.burn(node):
+            raise FlightError("Circularization after the ascent aborted.")
 
     def return_transfer(self):
         if self.v.orbit.body.name != "Mun" or self.v.orbit.eccentricity >= 1:
@@ -1192,39 +1346,58 @@ class Mission:
     def _plan_return_node(self):
         """Aim only for SOME safe Kerbin encounter here; reentry_prep() refines
         the periapsis into the tight reentry band once closer to Kerbin, the
-        same two-stage approach transfer()/correct_course() use outbound."""
+        same two-stage approach transfer()/correct_course() use outbound.
+        06.12.2026 (found on Minmus): after an ascent eastwards from 56.6 deg N
+        the parking orbit was inclined 56.7 deg; prograde-only burns could not get
+        below 8,400 km at Kerbin. Then a normal component is searched too."""
         o = self.v.orbit
         period = o.period
         base = self.sc.ut + 60
         node = self.v.control.add_node(base, prograde=200)
         best = None
-        deadline = time.monotonic() + 180
+        deadline = time.monotonic() + 300
         try:
-            def evaluate(ut, prograde):
+            def evaluate(x):
                 nonlocal best
+                ut, prograde, normal = x
                 self.guard(deadline)
-                node.ut, node.prograde = ut, max(0.0, prograde)
+                if ut < base or prograde < 0:
+                    return math.inf
+                node.ut, node.prograde, node.normal = ut, prograde, normal
                 time.sleep(.02)
                 encounter = self.encounter(node.orbit, "Kerbin")
-                if encounter:
-                    pe = encounter.periapsis_altitude
-                    score = abs(pe - 35000) + 2 * prograde
-                    if best is None or score < best[0]:
-                        best = (score, ut, prograde, pe)
+                if not encounter:
+                    return math.inf
+                pe = encounter.periapsis_altitude
+                score = return_score(pe, prograde, normal)
+                if best is None or score < best[0]:
+                    best = (score, ut, prograde, normal, pe)
+                return score
             for i in range(37):
                 for extra in (0, 50, 100, 150, 250):
-                    evaluate(base + period * i / 36, 200 + extra)
+                    evaluate((base + period * i / 36, 200 + extra, 0.0))
             if best is None:
                 raise FlightError("No Kerbin return trajectory found; no thrust applied.")
-            for dt, dv in [(period / 36, 30), (period / 150, 8), (period / 600, 2)]:
-                center = best
-                for ti in range(-4, 5):
-                    for di in range(-4, 5):
-                        evaluate(center[1] + ti * dt / 4, center[2] + di * dv / 4)
-            node.ut, node.prograde = best[1:3]
-            if not 20000 < best[3] < 500000:
+            # Prograde only first (the cheap, usual case: Munfalke ~300 m/s).
+            # 06.12.2026: searching the normal grid before this refinement left a
+            # Mun return at 552 m/s (normal 50) instead of a prograde-only plan.
+            steps = [(period / 72, 15, 0), (period / 300, 4, 0), (period / 1200, 1, 0)]
+            compass_search(evaluate, best[1:4], steps, max_evals=300)
+            if not 20000 < best[4] < 500000:
+                self.emit("return_search_normal", best_periapsis=best[4],
+                          inclination=math.degrees(o.inclination))
+                for i in range(37):
+                    for prograde in (300, 380, 460, 550):
+                        for normal in (-200, -150, -100, -50, 50, 100, 150, 200):
+                            evaluate((base + period * i / 36, prograde, normal))
+                compass_search(evaluate, best[1:4],
+                               [(period / 72, 15, 15), (period / 300, 4, 4), (period / 1200, 1, 1)],
+                               max_evals=400)
+            node.ut, node.prograde, node.normal = best[1:4]
+            if not 20000 < best[4] < 500000:
                 raise FlightError("Planned Kerbin pass is outside the safe altitude band.")
-            self.emit("return_plan", delta_v=node.delta_v, kerbin_periapsis=best[3])
+            self.emit("return_plan", delta_v=node.delta_v, kerbin_periapsis=best[4],
+                      normal=best[3])
         except BaseException:
             node.remove()
             raise
