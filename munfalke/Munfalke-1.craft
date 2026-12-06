@@ -1,0 +1,4011 @@
+ship = Munfalke 1
+version = 1.12.5
+description = Custom Mun lander for 1 Kerbal, flown by the kRPC script munfalke_autoflight.py. MechJeb AR202 case. 4 Sepratrons in stage 4 push the boosters away; drop boosters only at low air load. Stages: 5 launch, 4 boosters, 3 transfer, 2 lander, 1 capsule, 0 parachute. G = landing legs.
+type = VAB
+size = 6,23.8829075,4
+steamPublishedFileId = 0
+persistentId = 2609250999
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Ship
+PART
+{
+	part = mk1pod.v2_2609250000
+	partName = Part
+	persistentId = 2609250000
+	attPos = 0,0,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = parachuteSingle_2609250001
+	attN = top,parachuteSingle_2609250001
+	link = HeatShield1_2609250002
+	attN = bottom,HeatShield1_2609250002
+	link = longAntenna_2609250024
+	pos = 0,22.1198829,0
+	attPos0 = 0,22.1198829,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleCommand
+		isEnabled = True
+		hibernation = False
+		hibernateOnWarp = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			MakeReferenceToggle
+			{
+				actionGroup = None
+			}
+			HibernateToggle
+			{
+				active = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleReactionWheel
+		isEnabled = True
+		actuatorModeCycle = 0
+		authorityLimiter = 100
+		stateString = Active
+		stagingEnabled = True
+		WheelState = Active
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			CycleAction
+			{
+				actionGroup = None
+			}
+			Activate
+			{
+				actionGroup = None
+			}
+			Deactivate
+			{
+				actionGroup = None
+			}
+			Toggle
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleColorChanger
+		isEnabled = True
+		animState = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleScienceExperiment
+		isEnabled = True
+		Deployed = False
+		Inoperable = False
+		cooldownToGo = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			DeployAction
+			{
+				actionGroup = None
+			}
+			ResetAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleScienceContainer
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			CollectAllAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = FlagDecal
+		isEnabled = True
+		flagDisplayed = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleConductionMultiplier
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleDataTransmitter
+		isEnabled = True
+		xmitIncomplete = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			StartTransmissionAction
+			{
+				active = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleLiftingSurface
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	RESOURCE
+	{
+		name = ElectricCharge
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 50
+		maxAmount = 50
+	}
+	RESOURCE
+	{
+		name = MonoPropellant
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 10
+		maxAmount = 10
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		selectedVariant = White
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleInventoryPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = parachuteSingle_2609250001
+	partName = Part
+	persistentId = 2609250001
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,0.7630246,0
+	attPos0 = 0,0.7630246,0
+	attN = bottom,mk1pod.v2_2609250000
+	pos = 0,22.8829075,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleParachute
+		isEnabled = True
+		persistentState = STOWED
+		animTime = 0
+		spreadAngle = 7
+		automateSafeDeploy = 0
+		deploymentState = STOWED
+		stagingEnabled = True
+		deployAltitude = 1000
+		minAirPressureToOpen = 0.04
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			DeployAction
+			{
+				actionGroup = None
+			}
+			CutAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleDragModifier
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleDragModifier
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = HeatShield1_2609250002
+	partName = Part
+	persistentId = 2609250002
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-0.4270379,0
+	attPos0 = 0,-0.4270379,0
+	attN = top,mk1pod.v2_2609250000
+	link = Decoupler.1_2609250003
+	attN = bottom,Decoupler.1_2609250003
+	pos = 0,21.692845,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleJettison
+		isEnabled = True
+		activejettisonName = fairing
+		isJettisoned = True
+		shroudHideOverride = False
+		stagingEnabled = False
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			JettisonAction
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleAblator
+		isEnabled = True
+		nominalAmountRecip = -1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleColorChanger
+		isEnabled = True
+		animState = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				active = False
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleDecouple
+		isEnabled = True
+		ejectionForcePercent = 100
+		isDecoupled = False
+		stagingEnabled = False
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			DecoupleAction
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleLiftingSurface
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	RESOURCE
+	{
+		name = Ablator
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 200
+		maxAmount = 200
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = Decoupler.1_2609250003
+	partName = Part
+	persistentId = 2609250003
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 1
+	resPri = 0
+	dstg = 1
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-0.22,0
+	attPos0 = 0,-0.22,0
+	attN = top,HeatShield1_2609250002
+	link = fuelTankSmall_2609250004
+	attN = bottom,fuelTankSmall_2609250004
+	pos = 0,21.472845,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleDecouple
+		isEnabled = True
+		ejectionForcePercent = 100
+		isDecoupled = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			DecoupleAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleToggleCrossfeed
+		isEnabled = True
+		crossfeedStatus = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+			}
+			EnableAction
+			{
+				actionGroup = None
+			}
+			DisableAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		selectedVariant = YellowAndWhite
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = fuelTankSmall_2609250004
+	partName = Part
+	persistentId = 2609250004
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-0.60525,0
+	attPos0 = 0,-0.60525,0
+	attN = top,Decoupler.1_2609250003
+	link = fuelTank_2609250005
+	attN = bottom,fuelTank_2609250005
+	link = solarPanels5_2609250019
+	link = batteryPack_2609250020
+	link = solarPanels5_2609250021
+	link = batteryPack_2609250022
+	link = mumech.MJ2.AR202_2609250023
+	pos = 0,20.867595,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		useVariantMass = True
+		stagingEnabled = True
+		selectedVariant = BlackAndWhite
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	RESOURCE
+	{
+		name = LiquidFuel
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 90
+		maxAmount = 90
+	}
+	RESOURCE
+	{
+		name = Oxidizer
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 110
+		maxAmount = 110
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = fuelTank_2609250005
+	partName = Part
+	persistentId = 2609250005
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-1.536975,0
+	attPos0 = 0,-1.536975,0
+	attN = top,fuelTankSmall_2609250004
+	link = liquidEngine3.v2_2609250006
+	attN = bottom,liquidEngine3.v2_2609250006
+	link = landingLeg1-2_2609250015
+	link = landingLeg1-2_2609250016
+	link = landingLeg1-2_2609250017
+	link = landingLeg1-2_2609250018
+	pos = 0,19.33062,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		useVariantMass = True
+		stagingEnabled = True
+		selectedVariant = BlackAndWhite
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	RESOURCE
+	{
+		name = LiquidFuel
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 180
+		maxAmount = 180
+	}
+	RESOURCE
+	{
+		name = Oxidizer
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 220
+		maxAmount = 220
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = liquidEngine3.v2_2609250006
+	partName = Part
+	persistentId = 2609250006
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 2
+	resPri = 0
+	dstg = 2
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-0.9125,0
+	attPos0 = 0,-0.9125,0
+	attN = top,fuelTank_2609250005
+	link = Decoupler.1_2609250007
+	attN = bottom,Decoupler.1_2609250007
+	pos = 0,18.41812,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleEngines
+		isEnabled = True
+		staged = False
+		flameout = False
+		currentThrottle = 0
+		manuallyOverridden = False
+		EngineIgnited = False
+		engineShutdown = False
+		stagingEnabled = True
+		thrustPercentage = 100
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			OnAction
+			{
+				actionGroup = None
+			}
+			ShutdownAction
+			{
+				actionGroup = None
+			}
+			ActivateAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleGimbal
+		isEnabled = True
+		gimbalLock = False
+		gimbalLimiter = 100
+		currentShowToggles = False
+		enableYaw = True
+		enablePitch = True
+		enableRoll = True
+		gimbalActive = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+			}
+			LockAction
+			{
+				actionGroup = None
+			}
+			FreeAction
+			{
+				actionGroup = None
+			}
+			TogglePitchAction
+			{
+				actionGroup = None
+			}
+			ToggleYawAction
+			{
+				actionGroup = None
+			}
+			ToggleRollAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = FXModuleAnimateThrottle
+		isEnabled = True
+		animState = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleJettison
+		isEnabled = True
+		isJettisoned = False
+		shroudHideOverride = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			JettisonAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleSurfaceFX
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		selectedVariant = Shroud
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = Decoupler.1_2609250007
+	partName = Part
+	persistentId = 2609250007
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 2
+	resPri = 0
+	dstg = 2
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-0.86781,0
+	attPos0 = 0,-0.86781,0
+	attN = top,liquidEngine3.v2_2609250006
+	link = fuelTank.long_2609250008
+	attN = bottom,fuelTank.long_2609250008
+	pos = 0,17.55031,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleDecouple
+		isEnabled = True
+		ejectionForcePercent = 100
+		isDecoupled = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			DecoupleAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleToggleCrossfeed
+		isEnabled = True
+		crossfeedStatus = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+			}
+			EnableAction
+			{
+				actionGroup = None
+			}
+			DisableAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		selectedVariant = YellowAndWhite
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = fuelTank.long_2609250008
+	partName = Part
+	persistentId = 2609250008
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-1.925,0
+	attPos0 = 0,-1.925,0
+	attN = top,Decoupler.1_2609250007
+	link = liquidEngine3.v2_2609250009
+	attN = bottom,liquidEngine3.v2_2609250009
+	pos = 0,15.62531,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	RESOURCE
+	{
+		name = LiquidFuel
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 360
+		maxAmount = 360
+	}
+	RESOURCE
+	{
+		name = Oxidizer
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 440
+		maxAmount = 440
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		selectedVariant = BlackAndWhite
+	}
+}
+PART
+{
+	part = liquidEngine3.v2_2609250009
+	partName = Part
+	persistentId = 2609250009
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 3
+	resPri = 0
+	dstg = 3
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-1.8875,0
+	attPos0 = 0,-1.8875,0
+	attN = top,fuelTank.long_2609250008
+	link = Decoupler.1_2609250010
+	attN = bottom,Decoupler.1_2609250010
+	pos = 0,13.73781,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleEngines
+		isEnabled = True
+		staged = False
+		flameout = False
+		currentThrottle = 0
+		manuallyOverridden = False
+		EngineIgnited = False
+		engineShutdown = False
+		stagingEnabled = True
+		thrustPercentage = 100
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			OnAction
+			{
+				actionGroup = None
+			}
+			ShutdownAction
+			{
+				actionGroup = None
+			}
+			ActivateAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleGimbal
+		isEnabled = True
+		gimbalLock = False
+		gimbalLimiter = 100
+		currentShowToggles = False
+		enableYaw = True
+		enablePitch = True
+		enableRoll = True
+		gimbalActive = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+			}
+			LockAction
+			{
+				actionGroup = None
+			}
+			FreeAction
+			{
+				actionGroup = None
+			}
+			TogglePitchAction
+			{
+				actionGroup = None
+			}
+			ToggleYawAction
+			{
+				actionGroup = None
+			}
+			ToggleRollAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = FXModuleAnimateThrottle
+		isEnabled = True
+		animState = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleJettison
+		isEnabled = True
+		isJettisoned = False
+		shroudHideOverride = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			JettisonAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleSurfaceFX
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		selectedVariant = Shroud
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = Decoupler.1_2609250010
+	partName = Part
+	persistentId = 2609250010
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 3
+	resPri = 0
+	dstg = 3
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-0.86781,0
+	attPos0 = 0,-0.86781,0
+	attN = top,liquidEngine3.v2_2609250009
+	link = largeAdapter_2609250011
+	attN = bottom,largeAdapter_2609250011
+	pos = 0,12.87,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleDecouple
+		isEnabled = True
+		ejectionForcePercent = 100
+		isDecoupled = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			DecoupleAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleToggleCrossfeed
+		isEnabled = True
+		crossfeedStatus = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+			}
+			EnableAction
+			{
+				actionGroup = None
+			}
+			DisableAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		selectedVariant = YellowAndWhite
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = largeAdapter_2609250011
+	partName = Part
+	persistentId = 2609250011
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-0.8,0
+	attPos0 = 0,-0.8,0
+	attN = top,Decoupler.1_2609250010
+	link = Rockomax32.BW_2609250012
+	attN = bottom,Rockomax32.BW_2609250012
+	pos = 0,12.07,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		selectedVariant = BlackAndWhite
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = Rockomax32.BW_2609250012
+	partName = Part
+	persistentId = 2609250012
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-2.615,0
+	attPos0 = 0,-2.615,0
+	attN = top,largeAdapter_2609250011
+	link = Rockomax32.BW_2609250013
+	attN = bottom,Rockomax32.BW_2609250013
+	pos = 0,9.455,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		useVariantMass = True
+		stagingEnabled = True
+		selectedVariant = BlackAndWhite
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	RESOURCE
+	{
+		name = LiquidFuel
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 1440
+		maxAmount = 1440
+	}
+	RESOURCE
+	{
+		name = Oxidizer
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 1760
+		maxAmount = 1760
+	}
+}
+PART
+{
+	part = Rockomax32.BW_2609250013
+	partName = Part
+	persistentId = 2609250013
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-3.72,0
+	attPos0 = 0,-3.72,0
+	attN = top,Rockomax32.BW_2609250012
+	link = engineLargeSkipper.v2_2609250014
+	attN = bottom,engineLargeSkipper.v2_2609250014
+	link = radialDecoupler_2609250025
+	link = radialDecoupler_2609250030
+	link = R8winglet_2609250035
+	link = R8winglet_2609250036
+	link = R8winglet_2609250037
+	link = R8winglet_2609250038
+	pos = 0,5.735,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		useVariantMass = True
+		stagingEnabled = True
+		selectedVariant = BlackAndWhite
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	RESOURCE
+	{
+		name = LiquidFuel
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 1440
+		maxAmount = 1440
+	}
+	RESOURCE
+	{
+		name = Oxidizer
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 1760
+		maxAmount = 1760
+	}
+}
+PART
+{
+	part = engineLargeSkipper.v2_2609250014
+	partName = Part
+	persistentId = 2609250014
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 5
+	resPri = 0
+	dstg = 5
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,-2.873,0
+	attPos0 = 0,-2.873,0
+	attN = top,Rockomax32.BW_2609250013
+	pos = 0,2.862,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	MODULE
+	{
+		name = ModuleEngines
+		isEnabled = True
+		EngineIgnited = False
+		engineShutdown = False
+		stagingEnabled = True
+		thrustPercentage = 100
+	}
+	MODULE
+	{
+		name = ModuleJettison
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleGimbal
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = FXModuleAnimateThrottle
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleAlternator
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleSurfaceFX
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		selectedVariant = Shroud
+	}
+}
+PART
+{
+	part = landingLeg1-2_2609250015
+	partName = Part
+	persistentId = 2609250015
+	rot = -0.277816063,0.36497167,0.115075181,0.881119555
+	attRot = -0.277816063,0.36497167,0.115075181,0.881119555
+	attRot0 = -0.277816063,0.36497167,0.115075181,0.881119555
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0.601040764,-1.08,0.601040764
+	attPos0 = 0.601040764,-1.08,0.601040764
+	attm = 1
+	srfN = srfAttach,fuelTank_2609250005
+	pos = 0.601040764,18.25062,0.601040764
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleWheelBase
+		isEnabled = True
+		wheelType = LEG
+		isGrounded = False
+		autoFriction = False
+		frictionMultiplier = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActAutoFrictionToggle
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSuspension
+		isEnabled = True
+		springTweakable = 1
+		damperTweakable = 1
+		autoSpringDamper = True
+		suspensionPos = (-1, -1, -1)
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDeployment
+		isEnabled = True
+		shieldedCanDeploy = False
+		stateDisplayString = Retracted
+		stagingEnabled = True
+		position = 0
+		stateString = Retracted
+		deployTarget = 0
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActionToggle
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = Gear
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelLock
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelBogey
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDamage
+		isEnabled = True
+		isDamaged = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = landingLeg1-2_2609250016
+	partName = Part
+	persistentId = 2609250016
+	rot = -0.115075181,0.881119555,0.277816063,0.36497167
+	attRot = -0.115075181,0.881119555,0.277816063,0.36497167
+	attRot0 = -0.115075181,0.881119555,0.277816063,0.36497167
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0.601040764,-1.08,-0.601040764
+	attPos0 = 0.601040764,-1.08,-0.601040764
+	attm = 1
+	srfN = srfAttach,fuelTank_2609250005
+	pos = 0.601040764,18.25062,-0.601040764
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleWheelBase
+		isEnabled = True
+		wheelType = LEG
+		isGrounded = False
+		autoFriction = False
+		frictionMultiplier = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActAutoFrictionToggle
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSuspension
+		isEnabled = True
+		springTweakable = 1
+		damperTweakable = 1
+		autoSpringDamper = True
+		suspensionPos = (-1, -1, -1)
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDeployment
+		isEnabled = True
+		shieldedCanDeploy = False
+		stateDisplayString = Retracted
+		stagingEnabled = True
+		position = 0
+		stateString = Retracted
+		deployTarget = 0
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActionToggle
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = Gear
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelLock
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelBogey
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDamage
+		isEnabled = True
+		isDamaged = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = landingLeg1-2_2609250017
+	partName = Part
+	persistentId = 2609250017
+	rot = 0.115075181,0.881119555,0.277816063,-0.36497167
+	attRot = 0.115075181,0.881119555,0.277816063,-0.36497167
+	attRot0 = 0.115075181,0.881119555,0.277816063,-0.36497167
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = -0.601040764,-1.08,-0.601040764
+	attPos0 = -0.601040764,-1.08,-0.601040764
+	attm = 1
+	srfN = srfAttach,fuelTank_2609250005
+	pos = -0.601040764,18.25062,-0.601040764
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleWheelBase
+		isEnabled = True
+		wheelType = LEG
+		isGrounded = False
+		autoFriction = False
+		frictionMultiplier = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActAutoFrictionToggle
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSuspension
+		isEnabled = True
+		springTweakable = 1
+		damperTweakable = 1
+		autoSpringDamper = True
+		suspensionPos = (-1, -1, -1)
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDeployment
+		isEnabled = True
+		shieldedCanDeploy = False
+		stateDisplayString = Retracted
+		stagingEnabled = True
+		position = 0
+		stateString = Retracted
+		deployTarget = 0
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActionToggle
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = Gear
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelLock
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelBogey
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDamage
+		isEnabled = True
+		isDamaged = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = landingLeg1-2_2609250018
+	partName = Part
+	persistentId = 2609250018
+	rot = 0.277816063,0.36497167,0.115075181,-0.881119555
+	attRot = 0.277816063,0.36497167,0.115075181,-0.881119555
+	attRot0 = 0.277816063,0.36497167,0.115075181,-0.881119555
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = -0.601040764,-1.08,0.601040764
+	attPos0 = -0.601040764,-1.08,0.601040764
+	attm = 1
+	srfN = srfAttach,fuelTank_2609250005
+	pos = -0.601040764,18.25062,0.601040764
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleWheelBase
+		isEnabled = True
+		wheelType = LEG
+		isGrounded = False
+		autoFriction = False
+		frictionMultiplier = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActAutoFrictionToggle
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSuspension
+		isEnabled = True
+		springTweakable = 1
+		damperTweakable = 1
+		autoSpringDamper = True
+		suspensionPos = (-1, -1, -1)
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDeployment
+		isEnabled = True
+		shieldedCanDeploy = False
+		stateDisplayString = Retracted
+		stagingEnabled = True
+		position = 0
+		stateString = Retracted
+		deployTarget = 0
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActionToggle
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = Gear
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelLock
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelBogey
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDamage
+		isEnabled = True
+		isDamaged = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = solarPanels5_2609250019
+	partName = Part
+	persistentId = 2609250019
+	rot = 0,-0.707106781,0,0.707106781
+	attRot = 0,-0.707106781,0,0.707106781
+	attRot0 = 0,-0.707106781,0,0.707106781
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = -0.626,0.1,0
+	attPos0 = -0.626,0.1,0
+	attm = 1
+	srfN = srfAttach,fuelTankSmall_2609250004
+	pos = -0.626,20.967595,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleDeployableSolarPanel
+		isEnabled = True
+		efficiencyMult = 1
+		launchUT = -1
+		currentRotation = (0, -6.057208E-07, 0, 1)
+		storedAnimationTime = 0
+		storedAnimationSpeed = 0
+		deployState = EXTENDED
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ExtendPanelsAction
+			{
+				active = False
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			ExtendAction
+			{
+				active = False
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			RetractAction
+			{
+				active = False
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = batteryPack_2609250020
+	partName = Part
+	persistentId = 2609250020
+	rot = 0,1,0,0
+	attRot = 0,1,0,0
+	attRot0 = 0,1,0,0
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,0,-0.626
+	attPos0 = 0,0,-0.626
+	attm = 1
+	srfN = srfAttach,fuelTankSmall_2609250004
+	pos = 0,20.867595,-0.626
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	RESOURCE
+	{
+		name = ElectricCharge
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 100
+		maxAmount = 100
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = solarPanels5_2609250021
+	partName = Part
+	persistentId = 2609250021
+	rot = 0,0.707106781,0,0.707106781
+	attRot = 0,0.707106781,0,0.707106781
+	attRot0 = 0,0.707106781,0,0.707106781
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0.626,0.1,0
+	attPos0 = 0.626,0.1,0
+	attm = 1
+	srfN = srfAttach,fuelTankSmall_2609250004
+	pos = 0.626,20.967595,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleDeployableSolarPanel
+		isEnabled = True
+		efficiencyMult = 1
+		launchUT = -1
+		currentRotation = (0, -6.057208E-07, 0, 1)
+		storedAnimationTime = 0
+		storedAnimationSpeed = 0
+		deployState = EXTENDED
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ExtendPanelsAction
+			{
+				active = False
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			ExtendAction
+			{
+				active = False
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			RetractAction
+			{
+				active = False
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = batteryPack_2609250022
+	partName = Part
+	persistentId = 2609250022
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,0,0.626
+	attPos0 = 0,0,0.626
+	attm = 1
+	srfN = srfAttach,fuelTankSmall_2609250004
+	pos = 0,20.867595,0.626
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	RESOURCE
+	{
+		name = ElectricCharge
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 100
+		maxAmount = 100
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = mumech.MJ2.AR202_2609250023
+	partName = Part
+	persistentId = 2609250023
+	rot = 0,-0.707106781,0,0.707106781
+	attRot = 0,-0.707106781,0,0.707106781
+	attRot0 = 0,-0.707106781,0,0.707106781
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,0.36,0.64
+	attPos0 = 0,0.36,0.64
+	attm = 1
+	srfN = srfAttach,fuelTankSmall_2609250004
+	pos = 0,21.227595,0.64
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	MODULE
+	{
+		name = ModuleCommand
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = MechJebCore
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = MechJebAR202
+		isEnabled = True
+	}
+	RESOURCE
+	{
+		name = ElectricCharge
+		amount = 5
+		maxAmount = 5
+	}
+}
+PART
+{
+	part = longAntenna_2609250024
+	partName = Part
+	persistentId = 2609250024
+	rot = 0,0.707106781,0,0.707106781
+	attRot = 0,0.707106781,0,0.707106781
+	attRot0 = 0,0.707106781,0,0.707106781
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0.47,0,0
+	attPos0 = 0.47,0,0
+	attm = 1
+	srfN = srfAttach,mk1pod.v2_2609250000
+	pos = 0.47,22.1198829,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleDeployableAntenna
+		isEnabled = True
+		currentRotation = (-0.707106829, 0, 0, 0.707106829)
+		storedAnimationTime = 0
+		storedAnimationSpeed = 1
+		deployState = RETRACTED
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ExtendPanelsAction
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			ExtendAction
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			RetractAction
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleDataTransmitter
+		isEnabled = True
+		xmitIncomplete = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			StartTransmissionAction
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = radialDecoupler_2609250025
+	partName = Part
+	persistentId = 2609250025
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 4
+	resPri = 0
+	dstg = 4
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = -1.25,1,0
+	attPos0 = -1.25,1,0
+	attm = 1
+	srfN = srfAttach,Rockomax32.BW_2609250013
+	link = solidBooster1-1_2609250026
+	pos = -1.25,6.735,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleAnchoredDecoupler
+		isEnabled = True
+		isDecoupled = False
+		stagingEnabled = True
+		ejectionForcePercent = 100
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			DecoupleAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleToggleCrossfeed
+		isEnabled = True
+		crossfeedStatus = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+			}
+			EnableAction
+			{
+				actionGroup = None
+			}
+			DisableAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = solidBooster1-1_2609250026
+	partName = Part
+	persistentId = 2609250026
+	rot = 0,-0.707106781,0,0.707106781
+	attRot = 0,-0.707106781,0,0.707106781
+	attRot0 = 0,-0.707106781,0,0.707106781
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 5
+	resPri = 0
+	dstg = 5
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = -0.84,0.7,0
+	attPos0 = -0.84,0.7,0
+	attm = 1
+	srfN = srfAttach,radialDecoupler_2609250025
+	link = noseCone_2609250027
+	attN = top,noseCone_2609250027
+	link = sepMotor1_2609250028
+	link = sepMotor1_2609250029
+	pos = -2.09,7.435,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleEngines
+		isEnabled = True
+		staged = False
+		flameout = False
+		currentThrottle = 0
+		manuallyOverridden = False
+		EngineIgnited = False
+		engineShutdown = False
+		stagingEnabled = True
+		thrustPercentage = 100
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			OnAction
+			{
+				actionGroup = None
+			}
+			ShutdownAction
+			{
+				actionGroup = None
+			}
+			ActivateAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = FXModuleAnimateThrottle
+		isEnabled = True
+		animState = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleSurfaceFX
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	RESOURCE
+	{
+		name = SolidFuel
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 820
+		maxAmount = 820
+	}
+}
+PART
+{
+	part = noseCone_2609250027
+	partName = Part
+	persistentId = 2609250027
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,3.92,0
+	attPos0 = 0,3.92,0
+	attN = bottom01,solidBooster1-1_2609250026
+	pos = -2.09,11.355,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		selectedVariant = BlackAndWhite
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = sepMotor1_2609250028
+	partName = Part
+	persistentId = 2609250028
+	rot = -0.653281482,0.653281482,0.27059805,-0.27059805
+	attRot = -0.653281482,0.653281482,0.27059805,-0.27059805
+	attRot0 = -0.653281482,0.653281482,0.27059805,-0.27059805
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 4
+	resPri = 0
+	dstg = 4
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = -0.44,0,-0.44
+	attPos0 = -0.44,0,-0.44
+	attm = 1
+	srfN = srfAttach,solidBooster1-1_2609250026
+	pos = -2.53,7.435,-0.44
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	MODULE
+	{
+		name = ModuleEngines
+		isEnabled = True
+		EngineIgnited = False
+		engineShutdown = False
+		stagingEnabled = True
+		thrustPercentage = 100
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+	RESOURCE
+	{
+		name = SolidFuel
+		amount = 8
+		maxAmount = 8
+	}
+}
+PART
+{
+	part = sepMotor1_2609250029
+	partName = Part
+	persistentId = 2609250029
+	rot = -0.27059805,-0.27059805,0.653281482,0.653281482
+	attRot = -0.27059805,-0.27059805,0.653281482,0.653281482
+	attRot0 = -0.27059805,-0.27059805,0.653281482,0.653281482
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 4
+	resPri = 0
+	dstg = 4
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = -0.44,0,0.44
+	attPos0 = -0.44,0,0.44
+	attm = 1
+	srfN = srfAttach,solidBooster1-1_2609250026
+	pos = -2.53,7.435,0.44
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	MODULE
+	{
+		name = ModuleEngines
+		isEnabled = True
+		EngineIgnited = False
+		engineShutdown = False
+		stagingEnabled = True
+		thrustPercentage = 100
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+	RESOURCE
+	{
+		name = SolidFuel
+		amount = 8
+		maxAmount = 8
+	}
+}
+PART
+{
+	part = radialDecoupler_2609250030
+	partName = Part
+	persistentId = 2609250030
+	rot = 0,1,0,0
+	attRot = 0,1,0,0
+	attRot0 = 0,1,0,0
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 4
+	resPri = 0
+	dstg = 4
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 1.25,1,0
+	attPos0 = 1.25,1,0
+	attm = 1
+	srfN = srfAttach,Rockomax32.BW_2609250013
+	link = solidBooster1-1_2609250031
+	pos = 1.25,6.735,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleAnchoredDecoupler
+		isEnabled = True
+		isDecoupled = False
+		stagingEnabled = True
+		ejectionForcePercent = 100
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			DecoupleAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleToggleCrossfeed
+		isEnabled = True
+		crossfeedStatus = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+			}
+			EnableAction
+			{
+				actionGroup = None
+			}
+			DisableAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = solidBooster1-1_2609250031
+	partName = Part
+	persistentId = 2609250031
+	rot = 0,0.707106781,0,0.707106781
+	attRot = 0,0.707106781,0,0.707106781
+	attRot0 = 0,0.707106781,0,0.707106781
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 5
+	resPri = 0
+	dstg = 5
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0.84,0.7,0
+	attPos0 = 0.84,0.7,0
+	attm = 1
+	srfN = srfAttach,radialDecoupler_2609250030
+	link = noseCone_2609250032
+	attN = top,noseCone_2609250032
+	link = sepMotor1_2609250033
+	link = sepMotor1_2609250034
+	pos = 2.09,7.435,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleEngines
+		isEnabled = True
+		staged = False
+		flameout = False
+		currentThrottle = 0
+		manuallyOverridden = False
+		EngineIgnited = False
+		engineShutdown = False
+		stagingEnabled = True
+		thrustPercentage = 100
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			OnAction
+			{
+				actionGroup = None
+			}
+			ShutdownAction
+			{
+				actionGroup = None
+			}
+			ActivateAction
+			{
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = FXModuleAnimateThrottle
+		isEnabled = True
+		animState = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleSurfaceFX
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	RESOURCE
+	{
+		name = SolidFuel
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+		amount = 820
+		maxAmount = 820
+	}
+}
+PART
+{
+	part = noseCone_2609250032
+	partName = Part
+	persistentId = 2609250032
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0,3.92,0
+	attPos0 = 0,3.92,0
+	attN = bottom01,solidBooster1-1_2609250031
+	pos = 2.09,11.355,0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		isEnabled = True
+		selectedVariant = BlackAndWhite
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = sepMotor1_2609250033
+	partName = Part
+	persistentId = 2609250033
+	rot = 0.653281482,0.653281482,0.27059805,0.27059805
+	attRot = 0.653281482,0.653281482,0.27059805,0.27059805
+	attRot0 = 0.653281482,0.653281482,0.27059805,0.27059805
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 4
+	resPri = 0
+	dstg = 4
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0.44,0,-0.44
+	attPos0 = 0.44,0,-0.44
+	attm = 1
+	srfN = srfAttach,solidBooster1-1_2609250031
+	pos = 2.53,7.435,-0.44
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	MODULE
+	{
+		name = ModuleEngines
+		isEnabled = True
+		EngineIgnited = False
+		engineShutdown = False
+		stagingEnabled = True
+		thrustPercentage = 100
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+	RESOURCE
+	{
+		name = SolidFuel
+		amount = 8
+		maxAmount = 8
+	}
+}
+PART
+{
+	part = sepMotor1_2609250034
+	partName = Part
+	persistentId = 2609250034
+	rot = -0.27059805,0.27059805,-0.653281482,0.653281482
+	attRot = -0.27059805,0.27059805,-0.653281482,0.653281482
+	attRot0 = -0.27059805,0.27059805,-0.653281482,0.653281482
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = 4
+	resPri = 0
+	dstg = 4
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 0.44,0,0.44
+	attPos0 = 0.44,0,0.44
+	attm = 1
+	srfN = srfAttach,solidBooster1-1_2609250031
+	pos = 2.53,7.435,0.44
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	MODULE
+	{
+		name = ModuleEngines
+		isEnabled = True
+		EngineIgnited = False
+		engineShutdown = False
+		stagingEnabled = True
+		thrustPercentage = 100
+	}
+	MODULE
+	{
+		name = ModuleTestSubject
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+	RESOURCE
+	{
+		name = SolidFuel
+		amount = 8
+		maxAmount = 8
+	}
+}
+PART
+{
+	part = R8winglet_2609250035
+	partName = Part
+	persistentId = 2609250035
+	rot = 0,0.382683432,0,0.923879533
+	attRot = 0,0.382683432,0,0.923879533
+	attRot0 = 0,0.382683432,0,0.923879533
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = -1.16672619,-1.1,1.16672619
+	attPos0 = -1.16672619,-1.1,1.16672619
+	attm = 1
+	srfN = srfAttach,Rockomax32.BW_2609250013
+	pos = -1.16672619,4.635,1.16672619
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleControlSurface
+		isEnabled = True
+		mirrorDeploy = False
+		usesMirrorDeploy = True
+		ignorePitch = False
+		ignoreYaw = False
+		ignoreRoll = False
+		deploy = False
+		deployInvert = False
+		partDeployInvert = False
+		authorityLimiter = 100
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActionToggle
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			ActionExtend
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			ActionRetract
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = R8winglet_2609250036
+	partName = Part
+	persistentId = 2609250036
+	rot = 0,0.923879533,0,0.382683432
+	attRot = 0,0.923879533,0,0.382683432
+	attRot0 = 0,0.923879533,0,0.382683432
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 1.16672619,-1.1,1.16672619
+	attPos0 = 1.16672619,-1.1,1.16672619
+	attm = 1
+	srfN = srfAttach,Rockomax32.BW_2609250013
+	pos = 1.16672619,4.635,1.16672619
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleControlSurface
+		isEnabled = True
+		mirrorDeploy = False
+		usesMirrorDeploy = True
+		ignorePitch = False
+		ignoreYaw = False
+		ignoreRoll = False
+		deploy = False
+		deployInvert = False
+		partDeployInvert = False
+		authorityLimiter = 100
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActionToggle
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			ActionExtend
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			ActionRetract
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = R8winglet_2609250037
+	partName = Part
+	persistentId = 2609250037
+	rot = 0,0.923879533,0,-0.382683432
+	attRot = 0,0.923879533,0,-0.382683432
+	attRot0 = 0,0.923879533,0,-0.382683432
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = 1.16672619,-1.1,-1.16672619
+	attPos0 = 1.16672619,-1.1,-1.16672619
+	attm = 1
+	srfN = srfAttach,Rockomax32.BW_2609250013
+	pos = 1.16672619,4.635,-1.16672619
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleControlSurface
+		isEnabled = True
+		mirrorDeploy = False
+		usesMirrorDeploy = True
+		ignorePitch = False
+		ignoreYaw = False
+		ignoreRoll = False
+		deploy = False
+		deployInvert = False
+		partDeployInvert = False
+		authorityLimiter = 100
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActionToggle
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			ActionExtend
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			ActionRetract
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}
+PART
+{
+	part = R8winglet_2609250038
+	partName = Part
+	persistentId = 2609250038
+	rot = 0,0.382683432,0,-0.923879533
+	attRot = 0,0.382683432,0,-0.923879533
+	attRot0 = 0,0.382683432,0,-0.923879533
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Grandparent
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attPos = -1.16672619,-1.1,-1.16672619
+	attPos0 = -1.16672619,-1.1,-1.16672619
+	attm = 1
+	srfN = srfAttach,Rockomax32.BW_2609250013
+	pos = -1.16672619,4.635,-1.16672619
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleControlSurface
+		isEnabled = True
+		mirrorDeploy = False
+		usesMirrorDeploy = True
+		ignorePitch = False
+		ignoreYaw = False
+		ignoreRoll = False
+		deploy = False
+		deployInvert = False
+		partDeployInvert = False
+		authorityLimiter = 100
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActionToggle
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			ActionExtend
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+			ActionRetract
+			{
+				wasActiveBeforePartWasAdjusted = False
+				actionGroup = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoPart
+		isEnabled = True
+	}
+}

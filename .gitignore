@@ -1,0 +1,8 @@
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+munfalke/logs/
+munfalke/screenshots/
+.idea/
+.vscode/

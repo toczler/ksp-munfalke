@@ -1,0 +1,79 @@
+{
+  "craft": "Munfalke 1",
+  "part_count": 39,
+  "crew": 1,
+  "mass_t": 65.954,
+  "booster_revision": "Original TT-38K geometry, centre radius 2.09 m; 4 angled Sepratrons, stage 4; delayed low-q separation",
+  "sea_level_launch_twr": 1.65,
+  "lander_mun_twr": 6.49,
+  "ideal_vacuum_delta_v_m_s": {
+    "parallel_booster_burn": 964,
+    "remaining_core": 2578,
+    "transfer": 1581,
+    "lander_return": 2545
+  },
+  "masses_t": {
+    "capsule": {
+      "wet": 1.3390000000000002,
+      "dry": 1.3390000000000002,
+      "propellant": 0.0
+    },
+    "lander": {
+      "wet": 4.335099999999998,
+      "dry": 1.3351,
+      "propellant": 3.0
+    },
+    "transfer": {
+      "wet": 5.04,
+      "dry": 1.04,
+      "propellant": 4.0
+    },
+    "core": {
+      "wet": 39.540000000000006,
+      "dry": 7.539999999999999,
+      "propellant": 32.0
+    },
+    "booster": {
+      "wet": 15.699999999999998,
+      "dry": 3.1599999999999997,
+      "propellant": 12.54
+    }
+  },
+  "stages": {
+    "5": "Skipper + 2 Thumper: launch",
+    "4": "Separate boosters + ignite 4 Sepratrons",
+    "3": "Separate core + ignite transfer Terrier",
+    "2": "Separate transfer + ignite lander Terrier",
+    "1": "Separate capsule, retaining heat shield",
+    "0": "Main parachute"
+  },
+  "validation": "Static construction checks passed. In-game separation test passed: 29 carrier parts retained for 15 seconds after separation. Full mission with Sepratrons not tested.",
+  "flight_test": {
+    "log": "logs/booster-test-20260926-142918.jsonl",
+    "time": "2026-09-26T12:30:58.710098+00:00",
+    "event": "test_result",
+    "fixture": "Munfalke-Boosterfix-Pad-20260926-142918",
+    "turn_start": 1000,
+    "passed": true,
+    "decouplers": [
+      "radialDecoupler",
+      "radialDecoupler"
+    ],
+    "initial_radii": [
+      2.089961193380147,
+      2.0900796932246
+    ],
+    "drop_altitude": 21157.141843321966,
+    "drop_dynamic_pressure": 7972.58544921875,
+    "drop_pitch": 74.39862060546875,
+    "min_observed_radius": [
+      1.041828063758395,
+      16.292505614817028
+    ],
+    "final_radii": [
+      207.35754405364128,
+      661.3971493412472
+    ],
+    "final_main_parts": 29
+  }
+}
